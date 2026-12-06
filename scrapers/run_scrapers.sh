@@ -7,6 +7,7 @@ echo "Parent script started."
 
 # Pass each organization to the org_scraper script
 # ./scrape.sh "4seasons"
+./scrape.sh "acmf"
 ./scrape.sh "anb"
 ./scrape.sh "fom"
 ./scrape.sh "ghost"
@@ -14,6 +15,7 @@ echo "Parent script started."
 # Restart Greenhill when they start having events in Spring
 #./scrape.sh "greenhill"
 ./scrape.sh "grow_yoga"
+./scrape.sh "happy"
 ./scrape.sh "hfnhp"
 ./scrape.sh "library"
 ./scrape.sh "operahouse"

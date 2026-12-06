@@ -36,11 +36,12 @@ import category_matcher
 # Format the date as a string in YYYYMMDD format
 today = datetime.today()
 now = datetime.now()
-last_date = today + timedelta(days=180)
+last_date = today + timedelta(days=60)
 # Extract the year
 year_int = now.year
 year = str(year_int)
 # print("year:", year)
+current_month = datetime.now().strftime("%m")
 today_formatted = today.strftime("%Y%m%d")
 last_date_formatted = last_date.strftime("%Y%m%d")
 
@@ -60,6 +61,7 @@ def setup_driver(headless=False):
 
 def format_date(date_str):
     #remove day of week
+    # global year_int
     month_day_part = date_str.split(", ")[1]
     month, day = month_day_part.split(" ")
     match month:
@@ -78,6 +80,11 @@ def format_date(date_str):
     day = re.sub(r'(\d+)(st|nd|rd|th)', r'\1', day)
     if len(day) == 1: day = "0" + day
     # print('month:', month, ' day:', day)
+    event_year = year_int
+    if current_month == "12" and month != "12":
+        event_year += 1
+    year = str(event_year)
+    # print('year:', year)
     return year + month + day
 
 def click_list_button(driver, wait):
@@ -293,6 +300,7 @@ def extract_event_info(date, event_elements):
                     category.append('Music & Film & Stage')
                 else:
                     result['organization'] = result['location']
+        # print('summary:', result['summary'])
         if result['location'] == "Public Library (Shepherdstown)" : 
             result['location'] = "Shepherdstown Public Library"
             result['organization'] = "Friends of Shepherdstown Library"
@@ -345,6 +353,7 @@ def extract_event_info(date, event_elements):
         if result['location'] == "Shepherd Univ - Shipley Recital Hall" or result['location'] == "Shepherd Univ - Tabler Farm" or \
         result['location'] == "Shepherd Univ - Marinoff Theater":
             result['dtstart'] = ''
+            print('skipping:', result['summary'])
             return result
         
         if ("Shepherdstown Live" in result['summary'] and "First Friday Music" in result['summary']) or \
@@ -417,6 +426,7 @@ def extract_event_info(date, event_elements):
                 # print('')
                 # print('skipping ', result['more_info_url'])
                 result['dtstart'] = ''
+                # print('skipping:', result['summary'])
                 return result
         
         if "Speak Story Series" in result['summary'] or \
@@ -426,6 +436,7 @@ def extract_event_info(date, event_elements):
         "Women's Ride Wednesdays" in result['summary'] or \
         "Shepherdstown Farmers Market" in result['summary']:
             result['dtstart'] = ''
+            # print('skipping:', result['summary'])
             return result
         
         # print("result:", result)

@@ -45,7 +45,7 @@ FEED_URL = "https://calendar.google.com/calendar/ical/{}/public/basic.ics"
 
 FRANK = "Frank Arts Center 260 University Dr, Shepherdstown, WV 25443"
 SKIP = ["RAM PEP BAND", "RAM BAND CAMP", "STRING CAMP", "HOME FOOTBALL GAME",
-        "RB EXHIBITION", "SUMMER CLINIC", "REHEARSAL", "RAM BAND TOUR"]
+        "RB EXHIBITION", "SUMMER CLINIC", "REHEARSAL", "RAM BAND TOUR", "AUDITION DAY"]
 
 
 def default_location(title):
